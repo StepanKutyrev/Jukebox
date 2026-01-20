@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use App\Coin\CoinAcceptor;
@@ -15,7 +17,7 @@ class Jukebox
     private StateInterface $state;
 
     public function __construct(
-        private SongRepository $repository,
+        private RepositoryInterface $repository,
         private CoinAcceptor $acceptor
     ) {
         $this->state = new IdleState();
@@ -114,5 +116,10 @@ class Jukebox
     {
         $balance = $this->acceptor->getBalance();
         return $balance;
+    }
+    
+    public function getRepository(): RepositoryInterface
+    {
+        return $this->repository;
     }
 }

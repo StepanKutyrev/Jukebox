@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use App\Media\MediaInterface;
 
-class SongRepository
+class SongRepository implements RepositoryInterface
 {
     public function __construct(private array $songs) {}
 

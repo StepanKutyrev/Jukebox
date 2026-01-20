@@ -1,0 +1,11 @@
+services:
+  jukebox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jukebox
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/var/www/Jukebox
+    working_dir: /var/www/Jukebox
