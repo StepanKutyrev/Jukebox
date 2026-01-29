@@ -18,7 +18,8 @@ class Jukebox
 
     public function __construct(
         private RepositoryInterface $repository,
-        private CoinAcceptor $acceptor
+        private CoinAcceptor $acceptor,
+        private \App\Analytics\AnalyticsClient $analyticsClient
     ) {
         $this->state = new IdleState();
     }
@@ -94,7 +95,10 @@ class Jukebox
         $balanceBefore = $this->acceptor->getBalance();
         $changeAmount = $balanceBefore - $songPrice;
         
+        $this->availableBalance = $this->acceptor->getBalance();
         $this->acceptor->deduct($songPrice);
+        
+        $this->analyticsClient->logPlayback($this->selected->getId(), $songPrice);
         
         if ($changeAmount > 0) {
             $roundedChange = round($changeAmount, 2);

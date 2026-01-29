@@ -7,10 +7,16 @@ namespace App\Media;
 class Track implements MediaInterface
 {
     public function __construct(
+        protected int $id,
         protected string $artist,
         protected string $title,
         protected float $price
     ) {}
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
     public function getTitle(): string
     {

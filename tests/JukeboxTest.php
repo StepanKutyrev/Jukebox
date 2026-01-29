@@ -10,6 +10,7 @@ use App\Coin\CoinAcceptor;
 use App\SongRepository;
 use App\Jukebox;
 use App\Media\Track;
+use App\Analytics\AnalyticsClient;
 
 class JukeboxTest extends TestCase
 {
@@ -28,13 +29,13 @@ class JukeboxTest extends TestCase
 
     public function testJukeboxPlayFlow()
     {
-        $track1 = new Track('Queen', 'Bohemian Rhapsody', 1.50);
+        $track1 = new Track(1, 'Queen', 'Bohemian Rhapsody', 1.50);
         $songs = [$track1];
         
         $repository = new SongRepository($songs);
         $validator = new CoinValidator();
         $acceptor = new CoinAcceptor($validator);
-        $jukebox = new Jukebox($repository, $acceptor);
+        $jukebox = new Jukebox($repository, $acceptor, $this->createMock(AnalyticsClient::class));
 
         $trackNumber = 1;
         $jukebox->select($trackNumber);
@@ -50,13 +51,13 @@ class JukeboxTest extends TestCase
 
     public function testChangeIsPreservedAfterPlaying()
     {
-        $track1 = new Track('Queen', 'Bohemian Rhapsody', 1.50);
+        $track1 = new Track(1, 'Queen', 'Bohemian Rhapsody', 1.50);
         $songs = [$track1];
         
         $repository = new SongRepository($songs);
         $validator = new CoinValidator();
         $acceptor = new CoinAcceptor($validator);
-        $jukebox = new Jukebox($repository, $acceptor);
+        $jukebox = new Jukebox($repository, $acceptor, $this->createMock(AnalyticsClient::class));
 
         $jukebox->select(1);
         $jukebox->insertCoin(1.00);
@@ -71,14 +72,14 @@ class JukeboxTest extends TestCase
 
     public function testCanChangeSongAfterCoinsInserted()
     {
-        $track1 = new Track('Queen', 'Bohemian Rhapsody', 1.50);
-        $track2 = new Track('AC/DC', 'Back In Black', 1.20);
+        $track1 = new Track(1, 'Queen', 'Bohemian Rhapsody', 1.50);
+        $track2 = new Track(2, 'AC/DC', 'Back In Black', 1.20);
         $songs = [$track1, $track2];
         
         $repository = new SongRepository($songs);
         $validator = new CoinValidator();
         $acceptor = new CoinAcceptor($validator);
-        $jukebox = new Jukebox($repository, $acceptor);
+        $jukebox = new Jukebox($repository, $acceptor, $this->createMock(AnalyticsClient::class));
 
         $jukebox->select(1);
         $jukebox->insertCoin(1.00);
@@ -95,14 +96,14 @@ class JukeboxTest extends TestCase
 
     public function testCanSelectNewSongAfterPlaying()
     {
-        $track1 = new Track('Queen', 'Bohemian Rhapsody', 1.50);
-        $track2 = new Track('AC/DC', 'Back In Black', 1.20);
+        $track1 = new Track(1, 'Queen', 'Bohemian Rhapsody', 1.50);
+        $track2 = new Track(2, 'AC/DC', 'Back In Black', 1.20);
         $songs = [$track1, $track2];
         
         $repository = new SongRepository($songs);
         $validator = new CoinValidator();
         $acceptor = new CoinAcceptor($validator);
-        $jukebox = new Jukebox($repository, $acceptor);
+        $jukebox = new Jukebox($repository, $acceptor, $this->createMock(AnalyticsClient::class));
 
         $jukebox->select(1);
         $jukebox->insertCoin(1.00);
