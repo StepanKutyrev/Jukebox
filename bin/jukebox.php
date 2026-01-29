@@ -18,9 +18,9 @@ $songsConfig = Yaml::parseFile(__DIR__ . '/../config/songs.yaml');
 $songs = SongLoader::loadFromArray($songsConfig['songs']);
 
 $jukebox = new Jukebox(
-        new SongRepository($songs),
-        new CoinAcceptor(new CoinValidator()),
-        new \App\Analytics\AnalyticsClient()
+    new SongRepository($songs),
+    new CoinAcceptor(new CoinValidator()),
+    new \App\Analytics\AnalyticsClient()
 );
 
 $application = new Application('Jukebox', '1.0.0');
