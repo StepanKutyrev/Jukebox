@@ -1,20 +1,24 @@
 songs:
-  - artist: "Queen"
+  - id: 1
+    artist: "Queen"
     title: "Bohemian Rhapsody"
     price: 1.50
     type: "track"
   
-  - artist: "AC/DC"
+  - id: 2
+    artist: "AC/DC"
     title: "Back In Black"
     price: 1.20
     type: "track"
   
-  - artist: "Pink Floyd"
+  - id: 3
+    artist: "Pink Floyd"
     title: "Money"
     price: 2.00
     type: "track"
   
-  - artist: "Metallica"
+  - id: 4
+    artist: "Metallica"
     title: "Nothing Else Matters"
     price: 3.50
     type: "vip"
